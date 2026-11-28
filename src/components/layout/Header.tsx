@@ -29,13 +29,13 @@ export default function Header() {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group py-2">
-              <div className="relative h-12 w-36 sm:h-14 sm:w-44 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative h-14 w-14 sm:h-16 sm:w-16 overflow-hidden rounded-sm transition-transform duration-300 group-hover:scale-105">
                 <Image
-                  src="/logo/logo.jpg"
-                  alt="Trenzas Fashion Hair Stylist"
+                  src="/logo/trenzas-fashion-logo.jpg"
+                  alt="Trenzas Fashion"
                   fill
                   priority
-                  className="object-contain object-left"
+                  className="object-cover"
                 />
               </div>
             </Link>

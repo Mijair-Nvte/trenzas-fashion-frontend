@@ -28,7 +28,29 @@ export function SectionTwo() {
     <section className="py-16 bg-black text-white border-t border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Grid de tarjetas informativas directas sin texto de sección */}
+        {/* Presentación del negocio */}
+        <div className="max-w-3xl mb-12">
+          <p className="text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Sobre nosotros</p>
+          <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tighter text-white mb-6">
+            Trenzas africanas, extensiones y pelucas en Playa del Carmen
+          </h2>
+          <div className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
+            <p>
+              <strong className="text-white">Trenzas Fashion</strong> es una boutique especializada en trenzas africanas,
+              extensiones y pelucas en Playa del Carmen, Quintana Roo. Ofrecemos servicio profesional de trenzado y
+              aplicación de extensiones, y vendemos Kanekalon, extensiones Curly, fibras sintéticas, pelucas y accesorios
+              para el cabello.
+            </p>
+            <p>
+              Atendemos a clientas, estilistas y emprendedoras de la belleza, con venta al{" "}
+              <strong className="text-white">mayoreo y menudeo</strong> y{" "}
+              <strong className="text-white">envíos a toda la República Mexicana</strong>. Nuestro compromiso es
+              ofrecerte variedad, calidad y atención personalizada para cada estilo y necesidad.
+            </p>
+          </div>
+        </div>
+
+        {/* Tarjetas de categorías */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-1">
           {sectionTwoItems.map((item, index) => (
             <article

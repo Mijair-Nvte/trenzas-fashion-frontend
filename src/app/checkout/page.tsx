@@ -8,9 +8,10 @@ import { z } from "zod";
 import { useCartStore } from "@/store/cartStore";
 import { ShoppingBag, Trash2, MessageCircle } from "lucide-react";
 import { useState } from "react";
+import { BUSINESS } from "@/data/business";
 
 // ── Número de WhatsApp del negocio ─────────────────────────────────────────
-const WHATSAPP_NUMBER = "529842072150";
+const WHATSAPP_NUMBER = BUSINESS.whatsappNumber;
 
 // ── Esquema de validación ──────────────────────────────────────────────────
 const schema = z.object({

@@ -1,52 +1,89 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
+import { wooFetch, type WooErrorResponse, type WooOrder } from "@/lib/woocommerce";
 
-const url = process.env.NEXT_PUBLIC_WORDPRESS_URL;
-const key = process.env.WC_CONSUMER_KEY;
-const secret = process.env.WC_CONSUMER_SECRET;
+// ── Validación de lo que manda el checkout ─────────────────────────────────
+// Solo se acepta el id y la cantidad de cada producto. El precio lo pone
+// WooCommerce, así nadie puede mandar precios alterados desde el navegador.
+const orderSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        product: z.object({ id: z.number().int().positive() }),
+        quantity: z.number().int().min(1).max(99),
+      }),
+    )
+    .min(1, "El carrito está vacío")
+    .max(50, "Demasiados productos en el pedido"),
+  customer: z.object({
+    name: z.string().trim().min(3).max(100),
+    address: z.string().trim().min(10).max(300),
+    phone: z
+      .string()
+      .trim()
+      .min(8)
+      .max(20)
+      .regex(/^[\d\s+\-()]+$/, "Teléfono inválido"),
+    notes: z.string().trim().max(500).optional().default(""),
+  }),
+});
 
-export async function POST(request: Request) {
+type OrderResponse =
+  | { success: true; orderId: number }
+  | { success: false; error: string };
+
+export async function POST(request: Request): Promise<NextResponse<OrderResponse>> {
+  let body: unknown;
   try {
-    const body = await request.json();
-    const { items, customer } = body;
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ success: false, error: "JSON inválido" }, { status: 400 });
+  }
 
-    // Preparamos los ítems para la API de WooCommerce v3
-    const line_items = items.map((i: any) => ({
-      product_id: i.product.id,
-      quantity: i.quantity,
-    }));
+  const parsed = orderSchema.safeParse(body);
+  if (!parsed.success) {
+    const message = parsed.error.issues[0]?.message ?? "Datos del pedido inválidos";
+    return NextResponse.json({ success: false, error: message }, { status: 400 });
+  }
 
-    const orderData = {
-      payment_method: "cod", // Pago contra entrega / manual (WhatsApp)
-      payment_method_title: "Cotización por WhatsApp",
-      set_paid: false,
-      billing: {
-        first_name: customer?.name || "Cliente WhatsApp",
-        email: customer?.email || "cliente@whatsapp.com",
-        phone: customer?.phone || "",
-      },
-      line_items,
-    };
+  const { items, customer } = parsed.data;
 
-    const endpoint = `${url}/wp-json/wc/v3/orders?consumer_key=${key}&consumer_secret=${secret}`;
+  const orderData = {
+    payment_method: "cod", // Pago contra entrega / manual (WhatsApp)
+    payment_method_title: "Cotización por WhatsApp",
+    set_paid: false,
+    billing: {
+      first_name: customer.name,
+      phone: customer.phone,
+      address_1: customer.address,
+    },
+    shipping: {
+      first_name: customer.name,
+      address_1: customer.address,
+    },
+    customer_note: customer.notes,
+    line_items: items.map((item) => ({
+      product_id: item.product.id,
+      quantity: item.quantity,
+    })),
+  };
 
-    const res = await fetch(endpoint, {
+  try {
+    const res = await wooFetch("/orders", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
       body: JSON.stringify(orderData),
     });
 
     if (!res.ok) {
-      const errorData = await res.json();
-      throw new Error(errorData.message || "Error al crear la orden en WooCommerce");
+      const errorData: WooErrorResponse = await res.json();
+      throw new Error(errorData.message ?? "Error al crear la orden en WooCommerce");
     }
 
-    const order = await res.json();
-
+    const order: WooOrder = await res.json();
     return NextResponse.json({ success: true, orderId: order.id });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error creating WooCommerce order:", error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    const message = error instanceof Error ? error.message : "Error desconocido";
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }

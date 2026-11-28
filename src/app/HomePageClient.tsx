@@ -3,7 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { ShoppingCart, ArrowRight, Check, Clock, Phone, Mail, MessageCircle } from "lucide-react";
+import { ShoppingCart, ArrowRight, Check, Clock, Phone, Mail, MessageCircle, MapPin } from "lucide-react";
+import { BUSINESS, whatsappLink } from "@/data/business";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/store/cartStore";
 import servicesData from "@/data/services.json";
@@ -31,7 +32,6 @@ type Service = {
 };
 
 const services = servicesData as Service[];
-const WHATSAPP_NUMBER = "529842072150";
 
 // ── Services Section ────────────────────────────────────────────────────────
 function ServicesSection() {
@@ -45,17 +45,16 @@ function ServicesSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-800">
           {services.map((svc) => {
-            const whatsappMessage = encodeURIComponent(
+            const serviceWhatsappLink = whatsappLink(
               `Hola, me interesa solicitar una cotización o más información sobre el servicio de: ${svc.name}`
             );
-            const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
 
             return (
               <div key={svc.id} className="bg-zinc-900 p-8 flex flex-col gap-4 border border-zinc-800 transition-colors hover:bg-zinc-800/50">
                 <h3 className="text-xl font-bold tracking-tight text-white">{svc.name}</h3>
                 <p className="text-sm text-gray-400 leading-relaxed flex-1">{svc.description}</p>
                 <a
-                  href={whatsappLink}
+                  href={serviceWhatsappLink}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-6 inline-flex items-center justify-center gap-2 w-full bg-white text-black hover:bg-gray-200 transition-colors py-3 px-4 text-xs font-bold uppercase tracking-widest"
@@ -146,26 +145,59 @@ function FacebookIcon({ className }: { className?: string }) { return <svg viewB
 function InstagramIcon({ className }: { className?: string }) { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>; }
 function TikTokIcon({ className }: { className?: string }) { return <svg viewBox="0 0 24 24" fill="currentColor" className={className}><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" /></svg>; }
 
+function PinterestIcon({ className }: { className?: string }) { return <svg viewBox="0 0 24 24" fill="currentColor" className={className}><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" /></svg>; }
+
 // ── Contact Section ────────────────────────────────────────────────────────
-const PHONE_DISPLAY = "984 207 2150";
-const PHONE_TEL = "+529842072150";
-const EMAIL = "trenzasfachion@gmail.com";
-const WHATSAPP_DISPLAY = "98 4207 2150";
-const WHATSAPP_URL = "https://wa.me/529842072150?text=" + encodeURIComponent("Hola, me gustaría más información sobre sus servicios.");
+const PHONE_DISPLAY = BUSINESS.phoneDisplay;
+const PHONE_TEL = BUSINESS.phoneTel;
+const EMAIL = BUSINESS.email;
+const WHATSAPP_DISPLAY = BUSINESS.whatsappDisplay;
+const WHATSAPP_URL = whatsappLink("Hola, me gustaría más información sobre sus servicios.");
 
 const SOCIALS = [
-  { name: "Facebook", href: "https://www.facebook.com/Trenzasfashion.lei?mibextid=JRoKGi", Icon: FacebookIcon },
-  { name: "Instagram", href: "https://www.instagram.com/trenzasfashion.le?igsh=OWwxYWx0YXJ5YTV4", Icon: InstagramIcon },
-  { name: "TikTok", href: "https://www.tiktok.com/@ilovekiss2020?_t=8kM5jXw7Nm2&_r=1", Icon: TikTokIcon },
+  { name: "Facebook", href: BUSINESS.socials.facebook, Icon: FacebookIcon },
+  { name: "Instagram", href: BUSINESS.socials.instagram, Icon: InstagramIcon },
+  { name: "TikTok", href: BUSINESS.socials.tiktok, Icon: TikTokIcon },
+  { name: "Pinterest", href: BUSINESS.socials.pinterest, Icon: PinterestIcon },
   { name: "WhatsApp", href: WHATSAPP_URL, Icon: WhatsAppIcon },
 ];
 
 function ContactSection() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSent(true);
+    const formData = new FormData(e.currentTarget);
+    const field = (key: string): string => String(formData.get(key) ?? "");
+
+    setSending(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: field("name"),
+          email: field("email"),
+          phone: field("phone"),
+          message: field("message"),
+          website: field("website"),
+        }),
+      });
+      const result: { success: boolean; error?: string } = await res.json();
+
+      if (!res.ok || !result.success) {
+        throw new Error(result.error ?? "No se pudo enviar el mensaje.");
+      }
+      setSent(true);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "No se pudo enviar el mensaje.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -185,18 +217,27 @@ function ContactSection() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label htmlFor="contact-name" className="text-xs uppercase tracking-wide font-medium block mb-1.5">Nombre</label>
-                  <input required className="w-full border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="Tu nombre" id="contact-name" />
+                  <input required className="w-full border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="Tu nombre" id="contact-name" name="name" maxLength={100} />
                 </div>
                 <div>
                   <label htmlFor="contact-email" className="text-xs uppercase tracking-wide font-medium block mb-1.5">Email</label>
-                  <input required type="email" className="w-full border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="tu@email.com" id="contact-email" />
+                  <input required type="email" className="w-full border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="tu@email.com" id="contact-email" name="email" maxLength={150} />
+                </div>
+                <div>
+                  <label htmlFor="contact-phone" className="text-xs uppercase tracking-wide font-medium block mb-1.5">Teléfono (opcional)</label>
+                  <input type="tel" className="w-full border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="984 000 0000" id="contact-phone" name="phone" maxLength={20} />
                 </div>
                 <div>
                   <label htmlFor="contact-message" className="text-xs uppercase tracking-wide font-medium block mb-1.5">Mensaje</label>
-                  <textarea required rows={5} className="w-full border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-black resize-none" placeholder="¿En qué podemos ayudarte?" id="contact-message" />
+                  <textarea required rows={5} className="w-full border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-black resize-none" placeholder="¿En qué podemos ayudarte?" id="contact-message" name="message" maxLength={2000} />
                 </div>
-                <Button type="submit" className="bg-black text-white hover:bg-gray-900 uppercase tracking-widest text-xs font-bold px-8 h-12 rounded-none w-full">
-                  Enviar mensaje
+                {/* Campo trampa para bots (oculto para personas) */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                {error && (
+                  <p role="alert" className="text-sm text-red-600">{error}</p>
+                )}
+                <Button type="submit" disabled={sending} className="bg-black text-white hover:bg-gray-900 disabled:opacity-60 uppercase tracking-widest text-xs font-bold px-8 h-12 rounded-none w-full">
+                  {sending ? "Enviando…" : "Enviar mensaje"}
                 </Button>
               </form>
             )}
@@ -204,7 +245,7 @@ function ContactSection() {
           <div className="flex flex-col gap-6">
             <div className="flex-1 bg-gray-100 overflow-hidden min-h-[300px]">
               <iframe
-                src="https://www.google.com/maps?cid=16139580609429434300&output=embed"
+                src={BUSINESS.maps.embedUrl}
                 width="100%" height="100%" style={{ border: 0, minHeight: 300 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Mapa TrenzasFashion"
               />
             </div>
@@ -218,8 +259,11 @@ function ContactSection() {
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 font-semibold hover:text-[#25D366] transition-colors">
                 <WhatsAppIcon className="h-6 w-6 shrink-0" /> {WHATSAPP_DISPLAY}
               </a>
+              <a href={BUSINESS.maps.directionsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-sm text-gray-300 hover:text-white transition-colors">
+                <MapPin className="h-6 w-6 shrink-0" /> {BUSINESS.address.text}
+              </a>
               <p className="flex items-center gap-4 text-sm text-gray-400">
-                <Clock className="h-6 w-6 shrink-0" /> Lun–Sáb: 9am – 7pm
+                <Clock className="h-6 w-6 shrink-0" /> {BUSINESS.hours.short} · {BUSINESS.hours.closed}
               </p>
               <div className="flex items-center gap-3 pt-5 border-t border-white/20">
                 <span className="text-xs uppercase tracking-[0.25em] text-gray-400 mr-2">Síguenos</span>

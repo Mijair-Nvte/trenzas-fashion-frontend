@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart, ArrowLeft, Plus, Minus, X, ZoomIn } from "lucide-react";
+import { ShoppingCart, ArrowLeft, Plus, Minus, X, ZoomIn, MessageCircle } from "lucide-react";
+import { BUSINESS, whatsappLink } from "@/data/business";
 import { useCartStore } from "@/store/cartStore";
 
 type Product = {
@@ -175,6 +176,18 @@ export default function ProductDetailClient({ product, allProducts }: { product:
               <ShoppingCart className="h-5 w-5" />
               {added ? "¡Agregado al carrito!" : "Agregar al carrito"}
             </button>
+
+            <a
+              href={whatsappLink(
+                `Hola, me gustaría recibir información sobre este producto: ${product.name} ${BUSINESS.url}/shop/${product.slug}`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 flex items-center justify-center gap-2 w-full h-12 sm:h-14 border-2 border-[#25D366] text-[#128C3E] hover:bg-[#25D366] hover:text-white uppercase tracking-widest text-xs sm:text-sm font-bold transition-colors"
+            >
+              <MessageCircle className="h-5 w-5" />
+              Pedir información por WhatsApp
+            </a>
 
             <Link
               href="/shop"

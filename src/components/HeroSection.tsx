@@ -3,7 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
+import { whatsappLink } from "@/data/business";
 
 const heroSlides = [
   {
@@ -101,6 +102,14 @@ export function HeroSection() {
             >
               Nuestros servicios
             </Link>
+            <a
+              href={whatsappLink("Hola, me gustaría recibir información sobre sus productos y servicios.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#25D366] text-white hover:bg-[#1ebe5a] uppercase tracking-widest font-bold px-8 h-12 text-xs transition-colors shadow-lg"
+            >
+              <MessageCircle className="h-4 w-4" /> Contactar
+            </a>
           </div>
         </div>
       </div>

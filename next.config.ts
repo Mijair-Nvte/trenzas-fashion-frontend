@@ -8,7 +8,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'trenzasfashion-com-828000.hostingersite.com',
+        hostname: 'admin.trenzasfashion.com',
         port: '',
         pathname: '/**',
       },
