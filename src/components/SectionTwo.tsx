@@ -10,10 +10,10 @@ const sectionTwoItems = [
     image: "/trenzas-braids/9.jpeg",
   },
   {
-    title: "PELUCAS AFRO",
+    title: "PELUCAS",
     subtitle: "Natural & Synthetic",
-    description: "Pelucas Afro, pelucas de cabello sintético y de cabello humano con acabados sofisticados y ultra naturales.",
-    image: "/recursos/1.jpg",
+    description: "Peluca lace frontal, resistente a temperatura hasta 180°",
+    image: "/recursos/pelucas.jpeg",
   },
   {
     title: "EXTENSIONES",
