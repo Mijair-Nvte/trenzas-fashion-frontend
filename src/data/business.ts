@@ -29,8 +29,8 @@ export const BUSINESS = {
   email: "trenzasfachion@gmail.com",
 
   hours: {
-    text: "Lunes a Sábado: 9:00 am – 6:00 pm",
-    short: "Lun–Sáb: 9am – 6pm",
+    text: "Lunes a Sábado: 9:00 am – 7:00 pm",
+    short: "Lun–Sáb: 9am – 7pm",
     closed: "Domingo: cerrado",
   },
 
